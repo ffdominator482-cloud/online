@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EMART | InGlow Official Store</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        html { scroll-behavior: smooth; }
+        .pink-gradient { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); }
+    </style>
+</head>
+<body class="bg-slate-50 font-sans">
+
+    <nav class="bg-white shadow-sm p-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <span class="text-3xl font-black text-pink-600 tracking-tighter italic">E-MART</span>
+            <div class="flex gap-4">
+                <a href="#order-section" class="bg-pink-600 text-white px-6 py-2 rounded-full font-bold shadow-md uppercase text-sm">Order Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="max-w-6xl mx-auto py-12 px-4 grid md:grid-cols-2 gap-12 items-center">
+        <div>
+            <img src="product.jpg" alt="InGlow Cream" class="rounded-3xl shadow-2xl border-4 border-white transform hover:scale-105 transition-transform duration-500">
+        </div>
+
+        <div class="space-y-6 text-center md:text-left">
+            <h1 class="text-5xl font-black text-gray-900 leading-tight italic uppercase">InGlow <br><span class="text-pink-600">Brightening Cream</span></h1>
+            
+            <div class="flex items-center justify-center md:justify-start gap-4">
+                <span class="text-5xl font-black text-gray-900">PKR 1,300</span>
+                <span class="text-2xl text-gray-400 line-through">PKR 2,500</span>
+            </div>
+
+            <div class="bg-green-100 text-green-700 p-4 rounded-xl inline-flex items-center gap-3 font-bold">
+                <i class="fas fa-truck"></i> FREE HOME DELIVERY & COD
+            </div>
+
+            <p class="text-gray-600 text-lg italic">"The expert-recommended formula for a natural, healthy glow. Removes dark spots and treats pigmentation effortlessly."</p>
+            
+            <a href="#order-section" class="block text-center pink-gradient text-white py-5 rounded-2xl text-2xl font-black shadow-lg hover:brightness-110 transition-all uppercase tracking-widest">Proceed to Checkout</a>
+        </div>
+    </section>
+
+    <section id="order-section" class="bg-white py-20">
+        <div class="max-w-xl mx-auto px-6 border-2 border-dashed border-pink-200 rounded-3xl p-10 shadow-2xl">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl font-black italic underline uppercase tracking-tighter">Checkout Portal</h2>
+                <p class="text-gray-500 font-medium mt-2 italic text-sm underline">Enter details to receive your parcel</p>
+            </div>
+
+            <form id="orderForm" class="space-y-5">
+                <div>
+                    <label class="block font-bold text-gray-700 mb-2 italic uppercase text-xs tracking-widest">Full Name</label>
+                    <input type="text" id="name" required class="w-full p-4 bg-gray-50 border-2 border-gray-100 rounded-xl outline-none focus:border-pink-500 transition">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-2 italic uppercase text-xs tracking-widest">WhatsApp Number</label>
+                    <input type="tel" id="phone" required class="w-full p-4 bg-gray-50 border-2 border-gray-100 rounded-xl outline-none focus:border-pink-500 transition">
+                </div>
+                <div>
+                    <label class="block font-bold text-gray-700 mb-2 italic uppercase text-xs tracking-widest">Shipping Address</label>
+                    <textarea id="address" required class="w-full p-4 bg-gray-50 border-2 border-gray-100 rounded-xl h-24 outline-none focus:border-pink-500 transition"></textarea>
+                </div>
+                
+                <button type="button" onclick="sendToWhatsApp()" class="w-full bg-gray-900 text-white py-5 rounded-2xl font-black text-xl hover:bg-black shadow-xl transition-all flex items-center justify-center gap-3">
+                    <i class="fab fa-whatsapp text-2xl"></i> CONFIRM ORDER (PKR 1300)
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="text-center py-12 text-gray-400">
+        <p class="font-bold">© 2026 EMART Official | Fast Shipping Pakistan</p>
+    </footer>
+
+    <script>
+        function sendToWhatsApp() {
+            const name = document.getElementById('name').value;
+            const phone = document.getElementById('phone').value;
+            const address = document.getElementById('address').value;
+            
+            if(!name || !phone || !address) {
+                alert("Please fill in all details!");
+                return;
+            }
+
+            // Replace with your actual WhatsApp number (e.g., 923001234567)
+            const myNumber = "920000000000"; 
+            
+            const message = "🛍️ *NEW EMART ORDER*%0A" + 
+                          "--------------------------%0A" +
+                          "*Product:* InGlow Brightening Cream%0A" +
+                          "*Customer:* " + name + "%0A" +
+                          "*Contact:* " + phone + "%0A" +
+                          "*Address:* " + address + "%0A" +
+                          "*Total:* PKR 1,300%0A" +
+                          "--------------------------%0A" +
+                          "Please process my order!";
+
+            window.open("https://wa.me/" + myNumber + "?text=" + message, '_blank');
+        }
+    </script>
+</body>
+</html>
